@@ -12,6 +12,7 @@
   "types": "dist/main.d.ts",
   "bin": "dist/cli.js",
   "scripts": {
+    "start": "npx ts-node src/cli.ts",
     "test": "jest",
     "build": "rm -rf dist && tsc",
     "prepack": "npm run build"
