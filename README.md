@@ -13,27 +13,86 @@
 
 ## Getting Started
 
-1. Resize the console to **full screen**.
+### Method 1: Run from the pre-built release
 
-2. Install the node modules.
+1. Install the pre-built release globally.
+
+   ```sh
+   npm i -g file:releases/console-painter-1.0.0.tgz
+   ```
+
+2. Start the program.
+
+   ```sh
+   console-painter
+   ```
+
+### Method 2: Run directly from Typescript using ts-node
+
+1. Install the node modules.
 
    ```sh
    npm i
    ```
 
-3. Start the program.
+2. Start the program.
 
    ```sh
-   # Run in Typescript directly using ts-node
    npm start
+   ```
 
-   # OR, build and run in Javascript
+### Method 3: Build into Javascript and run using Node.js
+
+1. Install the node modules.
+
+   ```sh
+   npm i
+   ```
+
+2. Build into Javascript.
+
+   ```sh
    npm run build
-   chmod +x dist/cli.js
+   ```
+
+3. Grant the executation permission to `./dist/cli.js`.
+
+   ```sh
+   chmod +x ./dist/cli.js
+   ```
+
+4. Start the program.
+
+   ```sh
    ./dist/cli.js
    ```
 
-4. Follow the program's instructions to draw on the console.
+## Usage
+
+### Command: `C <w> <h>`
+
+Create a new canvas of width `w` and height `h`.
+
+### Command: `L <x1> <y1> <x2> <y2>`
+
+Create a new line from `(x1, y1)` to `(x2, y2)`. Only horizontal and vertical lines are supported. The line will be
+drawn using the `'x'` character.
+
+### Command: `R <x1> <y1> <x2> <y2>`
+
+Create a new rectangle from `(x1, y1)` to the opposite corner `(x2, y2)`. The borders will be drawn using the `'x'`
+character.
+
+### Command `B <x> <y> [c]`
+
+Fill the entire area connected to `(x, y)` with "color" `c` which should be a single character. `c` defaults to be the
+white-space character.
+
+If `(x, y)` is positioned on a line, the line will be painted with color `c`.
+
+### Command `Q`
+
+Quit the program.
 
 ### Remarks
 
