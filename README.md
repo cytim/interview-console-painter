@@ -101,7 +101,7 @@ Quit the program.
 1. The console is cleared every time when the user enter a new commands. This provides a better visual effect of
    "drawing" on the console because the canvas position is kept unchanged.
 
-2. The horizontal lines could draw from both left to right, and right to left. The veritical lines could draw from both
+2. The horizontal lines could draw from both left to right, and right to left. The vertical lines could draw from both
    top to bottom, and bottom to top.
 
 3. Rectangles could be draw between any opposite corners.

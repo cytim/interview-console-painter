@@ -151,7 +151,7 @@ describe('lib/canvas', () => {
         [' ', ' '],
       ]);
       expect(() => canvas.drawLine({ from: { x: 0, y: 0 }, to: { x: 1, y: 1 } })).toThrow(
-        'Failed to draw line: Only horizonal and vertical lines are supported currently'
+        'Failed to draw line: Only horizontal and vertical lines are supported currently'
       );
     });
   });

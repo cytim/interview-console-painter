@@ -110,7 +110,7 @@ export class Canvas {
       return;
     }
 
-    // Draw the veritical line.
+    // Draw the vertical line.
     if (from.x === to.x) {
       if (from.y > to.y) {
         [from, to] = swap([from, to]);
@@ -121,7 +121,7 @@ export class Canvas {
       return;
     }
 
-    throw new Error('Failed to draw line: Only horizonal and vertical lines are supported currently');
+    throw new Error('Failed to draw line: Only horizontal and vertical lines are supported currently');
   }
 
   drawRect({ from, to }: Rectangle): void {
