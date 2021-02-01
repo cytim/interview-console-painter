@@ -28,6 +28,9 @@ export type QuitCommand = {
 
 export type Command = NewCanvasCommand | DrawLineCommand | DrawRectCommand | FillColorCommand | QuitCommand;
 
+/**
+ * Print the available commands.
+ */
 const printHelp = () => {
   console.log(`
 [Command]                 [Description]
@@ -44,6 +47,9 @@ Q                      -  Quit the program.
 `);
 };
 
+/**
+ * Parse the user input into a command object.
+ */
 export const parse = (cmd: string): Command => {
   cmd = cmd.trim();
 
@@ -116,6 +122,9 @@ export const parse = (cmd: string): Command => {
   throw new Error(`Invalid command: [${cmd}]`);
 };
 
+/**
+ * Prompt the user to enter a command.
+ */
 export const prompt = async (): Promise<Command> => {
   printHelp();
 

@@ -9,6 +9,9 @@ type Context = {
   canvas: Canvas;
 };
 
+/**
+ * Run the corresponding action for each command.
+ */
 export const dispatchAction = (cmd: Command, { canvas }: Context) => {
   log('Received command: %j', cmd);
   switch (cmd.type) {
@@ -31,6 +34,9 @@ export const dispatchAction = (cmd: Command, { canvas }: Context) => {
   }
 };
 
+/**
+ * The main loop to control the interaction between the user and the program.
+ */
 export const painter = async (ctx: Context, n?: number) => {
   let msg: string | null = null;
 

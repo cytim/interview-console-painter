@@ -214,7 +214,7 @@ export class Canvas {
       return;
     }
 
-    // Stop the recursion because it hits the wall.
+    // Stop the recursion when it hits the "wall".
     const currentColor = this.#tiles[y][x];
     if (currentColor === color || currentColor !== replaceTarget) {
       return;
