@@ -43,6 +43,8 @@
    npm start
    ```
 
+   The command **might** ask whether you want to install `ts-node`. Please input `y` to proceed.
+
 ### Method 3: Build into Javascript and run using Node.js
 
 1. Install the node modules.
