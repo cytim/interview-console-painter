@@ -13,6 +13,8 @@
 
 ## Getting Started
 
+> Please visit the `screenshots` directory for the example run.
+
 ### Method 1: Run from the pre-built release
 
 1. Install the pre-built release globally.
