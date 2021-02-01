@@ -35,6 +35,22 @@
 
 4. Follow the program's instructions to draw on the console.
 
+### Remarks
+
+1. The console is cleared every time when the user enter a new commands. This provides a better visual effect of
+   "drawing" on the console because the canvas position is kept unchanged.
+
+2. The horizontal lines could draw from both left to right, and right to left. The veritical lines could draw from both
+   top to bottom, and bottom to top.
+
+3. Rectangles could be draw between any opposite corners.
+
+4. In case of an invalid command, the console will print a warning with the corresponding information.
+
+   - Submitting unknown commands
+   - Drawing outside the canvas
+   - etc.
+
 ## Debugging
 
 This tool is installed with the [debug](https://github.com/visionmedia/debug) module. You can set the `DEBUG`
