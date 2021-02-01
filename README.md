@@ -85,14 +85,14 @@ drawn using the `'x'` character.
 Create a new rectangle from `(x1, y1)` to the opposite corner `(x2, y2)`. The borders will be drawn using the `'x'`
 character.
 
-### Command `B <x> <y> [c]`
+### Command: `B <x> <y> [c]`
 
 Fill the entire area connected to `(x, y)` with "color" `c` which should be a single character. `c` defaults to be the
 white-space character.
 
 If `(x, y)` is positioned on a line, the line will be painted with color `c`.
 
-### Command `Q`
+### Command: `Q`
 
 Quit the program.
 
