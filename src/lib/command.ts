@@ -1,6 +1,9 @@
 import { createInterface } from 'readline';
 import { ACTIONS } from './constants';
 import { BucketFill, Coordinate, Dimension, Line, Rectangle } from './canvas';
+import { logger } from './helper';
+
+const log = logger('command');
 
 export type NewCanvasCommand = {
   type: string;
@@ -52,10 +55,12 @@ Q                      -  Quit the program.
  */
 export const parse = (cmd: string): Command => {
   cmd = cmd.trim();
+  log(`Parsing the user input: [${cmd}]`);
 
   // Command: Create canvas.
   let matches = cmd.match(/^C\s+(\d+)\s+(\d+)$/i);
   if (matches) {
+    log(`Command matched: ${ACTIONS.NEW_CANVAS}`);
     const width = parseInt(matches[1]);
     const height = parseInt(matches[2]);
     return <NewCanvasCommand>{
@@ -67,6 +72,7 @@ export const parse = (cmd: string): Command => {
   // Command: Draw line.
   matches = cmd.match(/^L\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)$/i);
   if (matches) {
+    log(`Command matched: ${ACTIONS.DRAW_LINE}`);
     const from: Coordinate = {
       x: parseInt(matches[1]) - 1,
       y: parseInt(matches[2]) - 1,
@@ -84,6 +90,7 @@ export const parse = (cmd: string): Command => {
   // Command: Draw Rect.
   matches = cmd.match(/^R\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)$/i);
   if (matches) {
+    log(`Command matched: ${ACTIONS.DRAW_RECT}`);
     const from: Coordinate = {
       x: parseInt(matches[1]) - 1,
       y: parseInt(matches[2]) - 1,
@@ -101,6 +108,7 @@ export const parse = (cmd: string): Command => {
   // Command: Fill color.
   matches = cmd.match(/^B\s+(\d+)\s+(\d+)(\s+(\w))?$/i);
   if (matches) {
+    log(`Command matched: ${ACTIONS.BUCKET_FILL}`);
     const origin: Coordinate = {
       x: parseInt(matches[1]) - 1,
       y: parseInt(matches[2]) - 1,
@@ -114,6 +122,7 @@ export const parse = (cmd: string): Command => {
 
   // Command: Quit.
   if (cmd.toUpperCase() === 'Q') {
+    log(`Command matched: ${ACTIONS.QUIT}`);
     return <QuitCommand>{
       type: ACTIONS.QUIT,
     };
@@ -126,6 +135,8 @@ export const parse = (cmd: string): Command => {
  * Prompt the user to enter a command.
  */
 export const prompt = async (): Promise<Command> => {
+  log('Asking the user for the next command...');
+
   printHelp();
 
   const rl = createInterface({
@@ -139,6 +150,7 @@ export const prompt = async (): Promise<Command> => {
       resolve(answer);
     })
   );
+  log(`Received command from user: [${cmd}]`);
 
   return parse(cmd);
 };

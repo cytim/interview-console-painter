@@ -13,7 +13,7 @@ type Context = {
  * Run the corresponding action for each command.
  */
 export const dispatchAction = (cmd: Command, { canvas }: Context) => {
-  log('Received command: %j', cmd);
+  log('Dispatching command: %j', cmd);
   switch (cmd.type) {
     case ACTIONS.NEW_CANVAS:
       canvas.create((<NewCanvasCommand>cmd).payload);
